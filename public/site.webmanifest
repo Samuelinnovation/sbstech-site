@@ -1,0 +1,10 @@
+{
+  "name": "SBS Tech",
+  "short_name": "SBS Tech",
+  "description": "Soluções, tecnologia e inovação.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

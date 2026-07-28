@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs><radialGradient id="g"><stop stop-color="#1d4ed8" stop-opacity=".35"/><stop offset="1" stop-color="#020617" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="#020617"/>
+  <circle cx="600" cy="250" r="500" fill="url(#g)"/>
+  <rect x="100" y="145" width="110" height="110" rx="28" fill="#2563eb"/>
+  <path d="m145 180-22 20 22 20m20-40 22 20-22 20m-5-50-18 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="245" y="225" fill="#fff" font-family="Arial,sans-serif" font-size="72" font-weight="700">SBS <tspan fill="#3b82f6">Tech</tspan></text>
+  <text x="105" y="350" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="700">Transformamos ideias em soluções.</text>
+  <text x="105" y="420" fill="#94a3b8" font-family="Arial,sans-serif" font-size="28">Sistemas • Sites • Automações • Dashboards</text>
+</svg>
