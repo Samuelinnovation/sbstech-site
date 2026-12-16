@@ -16,7 +16,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
       setScrolled(window.scrollY > 20);
 
       // Detect active section
-      const sections = ["inicio", "servicos", "diferenciais", "portfolio", "sobre"];
+      const sections = ["inicio", "servicos", "portfolio", "precos", "como-funciona", "sobre"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -57,9 +57,9 @@ export default function Header({ onOpenQuote }: HeaderProps) {
   const navItems = [
     { id: "inicio", label: "Início" },
     { id: "servicos", label: "Serviços" },
-    { id: "diferenciais", label: "Diferenciais" },
-    { id: "portfolio", label: "Portfólio" },
-    { id: "sobre", label: "Sobre Nós" },
+    { id: "portfolio", label: "Projetos" },
+    { id: "precos", label: "Preços" },
+    { id: "sobre", label: "Quem faz" },
   ];
 
   return (
@@ -89,7 +89,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
                 SBS <span className="text-blue-500">Tech</span>
               </span>
               <span className="block text-[9px] font-medium uppercase tracking-widest text-slate-400 group-hover:text-blue-400 transition-colors">
-                Tecnologia & Inovação
+                Sites e sistemas
               </span>
             </div>
           </button>
@@ -187,7 +187,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
                   className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 cursor-pointer"
                   id="mobile-cta-btn"
                 >
-                  Solicitar Orçamento <ArrowRight className="h-4 w-4" />
+                  Pedir orçamento <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>

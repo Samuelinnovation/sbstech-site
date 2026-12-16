@@ -6,7 +6,16 @@ export interface Service {
   features: string[];
 }
 
-export interface Differential {
+export interface Offer {
+  id: string;
+  title: string;
+  audience: string;
+  startingAt: string;
+  includes: string[];
+  demoUrl?: string;
+}
+
+export interface Step {
   id: string;
   title: string;
   description: string;
@@ -15,10 +24,11 @@ export interface Differential {
 
 export interface Project {
   id: string;
+  kind: string;
   title: string;
-  category: string;
   description: string;
+  image: string;
+  imageAlt: string;
   tags: string[];
-  features: string[];
-  accentColor: string;
+  link?: { href: string; label: string };
 }

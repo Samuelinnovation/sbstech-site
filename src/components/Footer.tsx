@@ -27,15 +27,15 @@ export default function Footer() {
                 SBS <span className="text-blue-500">Tech</span>
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-sans font-light leading-relaxed max-w-sm">
-              Soluções • Tecnologia • Inovação. Desenvolvimento de sistemas de alta performance, sites institucionais de alta conversão, automações inteligentes e painéis de dados.
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+              Sites, cardápios digitais e sistemas para pequenos negócios do Sul Fluminense.
             </p>
           </div>
 
           {/* Quick Contact Info */}
           <div className="md:col-span-4 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Contato Direto</h4>
-            <ul className="space-y-2.5 text-xs text-slate-300 font-sans">
+            <ul className="space-y-3 text-sm text-slate-200">
               <li>
                 <a
                   href={`https://wa.me/${COMPANY_CONTACT.whatsapp}`}
@@ -67,7 +67,7 @@ export default function Footer() {
                   id="footer-link-insta"
                 >
                   <Instagram className="h-3.5 w-3.5 text-slate-500" />
-                  <span>{COMPANY_CONTACT.instagram}</span>
+                  <span>@{COMPANY_CONTACT.instagram}</span>
                 </a>
               </li>
               <li>
@@ -82,7 +82,7 @@ export default function Footer() {
           {/* Slogan details and button to top */}
           <div className="md:col-span-3 flex flex-col justify-between items-start md:items-end">
             <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">
-              Base • Brasil
+              Sul Fluminense, RJ
             </span>
             <button
               onClick={scrollToTop}
@@ -100,9 +100,6 @@ export default function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-slate-500 font-mono">
           <span>
             &copy; {currentYear} SBS Tech. Todos os direitos reservados.
-          </span>
-          <span className="flex items-center gap-1">
-            Projetado & Desenvolvido com <span className="text-red-500">♥</span> por SBS Tech
           </span>
         </div>
       </div>

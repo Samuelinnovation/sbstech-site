@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Differentials from "./components/Differentials";
+import Offers from "./components/Offers";
 import About from "./components/About";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
@@ -20,22 +21,6 @@ export default function App() {
     setIsQuoteOpen(true);
   };
 
-  const handleScrollToPortfolio = () => {
-    const portfolioSection = document.getElementById("portfolio");
-    if (portfolioSection) {
-      const offset = 80; // height of fixed header
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = portfolioSection.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans selection:bg-blue-500/20 selection:text-blue-200 overflow-x-hidden">
       {/* Navigation Header */}
@@ -44,20 +29,23 @@ export default function App() {
       {/* Main sections */}
       <main>
         {/* Hero Section */}
-        <Hero onOpenQuote={() => handleOpenQuote()} onScrollToPortfolio={handleScrollToPortfolio} />
+        <Hero onOpenQuote={() => handleOpenQuote()} />
 
         {/* Services / What We Do Section */}
         <Services onOpenQuote={handleOpenQuote} />
-
-        {/* Brand Differentials Section */}
-        <Differentials />
 
         {/* Portfolio Showcases */}
         <Suspense fallback={<div className="min-h-[32rem] bg-slate-900/40" aria-hidden="true" />}>
           <Portfolio onOpenQuote={handleOpenQuote} />
         </Suspense>
 
-        {/* Narrative / About Us */}
+        {/* Offers and starting prices */}
+        <Offers onOpenQuote={handleOpenQuote} />
+
+        {/* How it works */}
+        <Differentials />
+
+        {/* Who builds it */}
         <About />
 
         {/* CTA to get a customized proposal */}

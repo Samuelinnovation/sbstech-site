@@ -12,7 +12,7 @@ interface QuoteModalProps {
 export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: QuoteModalProps) {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
-  const [service, setService] = useState(initialServiceId || "sistemas");
+  const [service, setService] = useState(initialServiceId || "sites");
   const [message, setMessage] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -55,20 +55,18 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
     setIsSubmitted(true);
     setName("");
     setCompany("");
-    setService("sistemas");
+    setService("sites");
     setMessage("");
   };
 
   const getServiceName = (id: string) => {
     switch (id) {
-      case "sistemas": return "Desenvolvimento de Sistemas";
-      case "sites": return "Sites e Landing Pages";
-      case "automacoes": return "Automações e Integrações";
-      case "dashboards": return "Dashboards e BI";
-      case "suporte": return "Suporte e Manutenção";
-      case "sistema-caixa": return "Sistema de Caixa (PDV)";
-      case "barberpro": return "Projeto como o BarberPro";
-      case "sistema-psicologos": return "Sistema para Psicólogos";
+      case "sites": return "Site institucional";
+      case "landing": return "Landing page";
+      case "cardapio": return "Cardápio digital";
+      case "sistemas": return "Sistema de caixa ou gestão";
+      case "automacoes": return "Automação ou painel";
+      case "suporte": return "Suporte e manutenção";
       default: return id;
     }
   };
@@ -113,10 +111,10 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
                   <Settings2 className="h-3 w-3" /> Solicitação de Orçamento
                 </span>
                 <h3 id="quote-title" className="mt-2 pr-8 text-2xl font-bold font-display text-white">
-                  Vamos criar algo incrível juntos
+                  O que você precisa?
                 </h3>
                 <p className="mt-1 text-sm text-slate-400">
-                  Preencha os campos abaixo e nosso time técnico retornará com uma proposta personalizada.
+                  Preencha e a mensagem abre pronta no WhatsApp. Eu respondo por lá.
                 </p>
               </div>
 
@@ -170,16 +168,12 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
                     className="w-full rounded-xl border border-slate-800 bg-slate-950 py-3 px-4 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-colors cursor-pointer appearance-none"
                     id="select-service"
                   >
-                    <option value="sistemas">💻 Desenvolvimento de Sistemas</option>
-                    <option value="sites">🌐 Sites e Landing Pages</option>
-                    <option value="automacoes">⚡ Automações e Integrações</option>
-                    <option value="dashboards">📊 Dashboards e Business Intelligence</option>
-                    <option value="suporte">🛡️ Suporte e Manutenção</option>
-                    <optgroup label="Projetos em destaque">
-                      <option value="sistema-caixa">Sistema de Caixa (PDV)</option>
-                      <option value="barberpro">Projeto como o BarberPro</option>
-                      <option value="sistema-psicologos">Sistema para Psicólogos</option>
-                    </optgroup>
+                    <option value="sites">Site institucional</option>
+                    <option value="landing">Landing page</option>
+                    <option value="cardapio">Cardápio digital</option>
+                    <option value="sistemas">Sistema de caixa ou gestão</option>
+                    <option value="automacoes">Automação ou painel</option>
+                    <option value="suporte">Suporte e manutenção</option>
                   </select>
                 </div>
 
@@ -193,7 +187,7 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Descreva brevemente suas ideias, objetivos ou requisitos do projeto..."
+                      placeholder="Ex: vendo salgados por encomenda e quero um cardápio para mandar no WhatsApp"
                       rows={3}
                       className="w-full rounded-xl border border-slate-800 bg-slate-950 py-3 pl-10 pr-4 text-sm text-white placeholder-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-colors resize-none"
                       id="input-message"
@@ -206,11 +200,11 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
                   className="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 px-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all cursor-pointer active:scale-98"
                   id="submit-quote-btn"
                 >
-                  Enviar Solicitação <Send className="h-4 w-4" />
+                  Abrir no WhatsApp <Send className="h-4 w-4" />
                 </button>
 
                 <p className="text-center text-[11px] text-slate-500">
-                  Ao clicar, sua mensagem será preparada e enviada pelo canal oficial da SBS Tech no WhatsApp.
+                  Nada é enviado sem você confirmar no WhatsApp.
                 </p>
               </form>
             </>
@@ -227,9 +221,9 @@ export default function QuoteModal({ isOpen, onClose, initialServiceId = "" }: Q
                   <CheckCircle2 className="h-12 w-12" />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold font-display text-white">Solicitação Enviada!</h3>
+              <h3 className="text-2xl font-bold font-display text-white">Falta só enviar</h3>
               <p className="mt-2 text-sm text-slate-400 max-w-sm">
-                Abrimos o WhatsApp da SBS Tech em uma nova aba com os dados preenchidos. Agora é só confirmar o envio da mensagem.
+                O WhatsApp abriu em outra aba com a mensagem pronta. Confirme o envio por lá.
               </p>
               <div className="mt-8 flex flex-col gap-2 w-full">
                 <button

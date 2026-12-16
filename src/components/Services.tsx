@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Cpu, Layout, Shuffle, BarChart3, ShieldCheck, ArrowRight, Check } from "lucide-react";
+import { Cpu, Layout, Shuffle, UtensilsCrossed, ShieldCheck, ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "../data";
 
 interface ServicesProps {
@@ -17,8 +17,8 @@ export default function Services({ onOpenQuote }: ServicesProps) {
         return <Layout {...props} />;
       case "Shuffle":
         return <Shuffle {...props} />;
-      case "BarChart3":
-        return <BarChart3 {...props} />;
+      case "UtensilsCrossed":
+        return <UtensilsCrossed {...props} />;
       case "ShieldCheck":
         return <ShieldCheck {...props} />;
       default:
@@ -32,13 +32,12 @@ export default function Services({ onOpenQuote }: ServicesProps) {
 
       <div className="mx-auto max-w-7xl px-6 md:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16" id="services-header">
-          <span className="text-xs font-semibold uppercase tracking-widest text-blue-500">O que fazemos</span>
-          <h2 className="mt-3 text-3xl font-extrabold font-display text-white sm:text-4xl md:text-5xl">
-            Soluções completas de tecnologia para a sua empresa
+        <div className="max-w-3xl mb-12" id="services-header">
+         <h2 className="text-3xl font-extrabold font-display text-white sm:text-4xl">
+            O que a SBS Tech faz
           </h2>
-          <p className="mt-4 text-slate-400 font-sans font-light">
-            Deixe as partes técnicas conosco. Criamos, integramos e mantemos sistemas para que você concentre energia no crescimento do seu negócio.
+          <p className="mt-4 text-base text-slate-300 leading-relaxed">
+            Comece pelo que resolve o problema de hoje. O resto pode vir depois.
           </p>
         </div>
 
@@ -47,8 +46,8 @@ export default function Services({ onOpenQuote }: ServicesProps) {
           {SERVICES.map((service, index) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group relative flex flex-col justify-between rounded-2xl glass p-6 md:p-8 card-hover shadow-xl"
@@ -70,14 +69,14 @@ export default function Services({ onOpenQuote }: ServicesProps) {
                 </h3>
 
                 {/* Description */}
-                <p className="mt-3 text-xs text-slate-400 leading-relaxed font-sans font-light">
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                   {service.description}
                 </p>
 
                 {/* Bullet list of features */}
                 <ul className="mt-6 space-y-2.5 border-t border-slate-800/80 pt-6">
                   {service.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-start gap-2 text-xs text-slate-300 font-sans font-light">
+                    <li key={fIndex} className="flex items-start gap-2 text-sm text-slate-200">
                       <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-blue-500/10 text-blue-400">
                         <Check className="h-3 w-3" />
                       </div>
@@ -91,10 +90,10 @@ export default function Services({ onOpenQuote }: ServicesProps) {
               <div className="mt-8 pt-4">
                 <button
                   onClick={() => onOpenQuote(service.id)}
-                  className="group/btn flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-500 hover:text-blue-400 transition-colors cursor-pointer"
+                  className="group/btn flex items-center justify-center gap-1.5 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer"
                   id={`service-cta-${service.id}`}
                 >
-                  Solicitar Orçamento{" "}
+                  Pedir orçamento{" "}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
                 </button>
               </div>
@@ -104,8 +103,8 @@ export default function Services({ onOpenQuote }: ServicesProps) {
           {/* Special CTA Card to bridge to portfolio/form */}
           <motion.button
             type="button"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 14 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5, delay: SERVICES.length * 0.1 }}
             className="flex w-full flex-col justify-between rounded-2xl glass p-6 md:p-8 text-center items-center group cursor-pointer hover:border-blue-500/30 hover:bg-slate-900/10 transition-all duration-300"
@@ -119,11 +118,11 @@ export default function Services({ onOpenQuote }: ServicesProps) {
               <h3 className="text-base font-bold font-display text-white group-hover:text-blue-400 transition-colors">
                 Precisa de algo diferente?
               </h3>
-              <p className="mt-2 text-xs text-slate-400 leading-relaxed font-sans font-light max-w-xs mx-auto">
-                Tem um projeto com requisitos únicos ou integrações de múltiplos módulos? Nós adoramos desafios técnicos.
+              <p className="mt-2 text-sm text-slate-300 leading-relaxed max-w-xs mx-auto">
+                Conte o problema. Se eu puder ajudar, mando uma proposta. Se não puder, aviso.
               </p>
-              <span className="inline-flex mt-6 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-blue-500 transition-all">
-                Falar com Engenheiro
+              <span className="inline-flex mt-6 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-md hover:bg-blue-500 transition-all">
+                Falar com Samuel
               </span>
             </div>
           </motion.button>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC629">
+<title>Cardápio digital (demonstração) | SBS Tech</title>
+<meta name="description" content="Demonstração de cardápio digital com pedido pelo WhatsApp, feita pela SBS Tech. Negócio fictício.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sol:#FFC629;--tinta:#2A1506;--brasa:#B3261E;--papel:#fff;--linha:#EADFD3;--suave:#6B5444;--fundo:#FBF6EF;--verde:#0E7A43}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 16px/1.5 Rubik,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:2px}
+.aviso{background:var(--tinta);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+.aviso a{color:var(--sol)}
+.topo{background:var(--sol);padding:28px 16px 24px}
+.largura{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(34px,9vw,60px);line-height:.95;font-weight:900;letter-spacing:-.03em;max-width:9ch}
+.topo p{margin-top:12px;font-weight:500}
+.abas{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas div{display:flex;gap:4px;padding:8px 16px}
+.abas a{white-space:nowrap;padding:8px 14px;border-radius:99px;color:var(--tinta);text-decoration:none;font-weight:500}
+.abas a:hover{background:var(--fundo)}
+.grade{display:grid;gap:32px;padding:24px 16px}
+h2{font-size:24px;font-weight:900;letter-spacing:-.01em;margin-bottom:4px}
+.secao+.secao{margin-top:32px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linha)}
+.item h3{font-size:17px;font-weight:700}
+.item p{color:var(--suave);font-size:15px}
+.preco{font-weight:700;font-variant-numeric:tabular-nums}
+.qtd{display:flex;align-items:center;gap:4px;grid-row:1/3;grid-column:2}
+.qtd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--tinta);background:none;font-size:22px;line-height:1;font-weight:700}
+.qtd button.mais{background:var(--tinta);color:#fff}
+.qtd output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.pedido{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px;align-self:start}
+.pedido ul{list-style:none;padding:0;margin:12px 0}
+.pedido li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:2px solid var(--tinta);padding-top:12px;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:16px 0 0;display:flex;gap:8px}
+legend{font-weight:700;margin-bottom:8px}
+.opcao{flex:1}
+.opcao input{position:absolute;opacity:0}
+.opcao span{display:block;text-align:center;padding:11px;border:2px solid var(--linha);border-radius:10px;font-weight:500;cursor:pointer}
+.opcao input:checked+span{border-color:var(--tinta);background:var(--sol)}
+.opcao input:focus-visible+span{outline:3px solid var(--brasa);outline-offset:2px}
+label.campo{display:block;margin-top:14px;font-weight:700}
+.campo input,.campo textarea{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--linha);border-radius:10px;font-weight:400;background:#fff}
+.enviar{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-weight:700;font-size:17px}
+.erro{color:var(--brasa);font-weight:500;margin-top:10px}
+.nota{color:var(--suave);font-size:14px;margin-top:10px}
+.barra{position:fixed;inset:auto 0 0;padding:12px 16px;background:var(--papel);border-top:1px solid var(--linha);z-index:6}
+.barra a{display:flex;justify-content:space-between;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:15px 18px;border-radius:12px;font-variant-numeric:tabular-nums}
+.barra[hidden]{display:none}
+@media(min-width:860px){.grade{grid-template-columns:1fr 360px;gap:48px}.pedido{position:sticky;top:72px}.barra{display:none}body{padding-bottom:40px}.topo{padding:44px 16px 36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="aviso">Demonstração da SBS Tech. Loja, itens e preços fictícios. <a href="/">Quero um para o meu negócio</a></p>
+<header class="topo"><div class="largura">
+  <h1>Salgados Exemplo</h1>
+  <p>Encomendas com um dia de antecedência. Entrega ou retirada.</p>
+</div></header>
+<nav class="abas" aria-label="Categorias"><div class="largura" id="abas"></div></nav>
+<div class="largura grade">
+  <main id="menu"></main>
+  <form class="pedido" id="pedido" novalidate>
+    <h2>Seu pedido</h2>
+    <ul id="lista"></ul>
+    <p class="total"><span>Total</span><span id="total">R$ 0,00</span></p>
+    <fieldset><legend>Como prefere?</legend>
+      <label class="opcao"><input type="radio" name="modo" value="Retirada" checked><span>Retirar</span></label>
+      <label class="opcao"><input type="radio" name="modo" value="Entrega"><span>Receber</span></label>
+    </fieldset>
+    <label class="campo">Seu nome<input name="nome" autocomplete="name"></label>
+    <label class="campo" id="campo-end" hidden>Endereço<input name="endereco" autocomplete="street-address"></label>
+    <label class="campo">Observação<textarea name="obs" rows="2" placeholder="Ex: sem pimenta, para sábado às 15h"></textarea></label>
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <button class="enviar">Enviar pedido no WhatsApp</button>
+    <p class="nota">Nesta demonstração, a mensagem abre para a SBS Tech. No seu cardápio, ela vai para o seu número.</p>
+  </form>
+</div>
+<div class="barra" id="barra" hidden><a href="#pedido"><span id="barra-qtd"></span><span id="barra-total"></span></a></div>
+<script>
+const WHATSAPP = "5524998410840";
+const MENU = [
+  { id: "fritos", nome: "Fritos", itens: [
+    { id: "cox", nome: "Coxinha de frango", desc: "Cento, tamanho festa", preco: 75 },
+    { id: "bol", nome: "Bolinha de queijo", desc: "Cento, tamanho festa", preco: 72 },
+    { id: "kib", nome: "Quibe", desc: "Cento, tamanho festa", preco: 78 } ] },
+  { id: "assados", nome: "Assados", itens: [
+    { id: "esf", nome: "Esfirra de carne", desc: "Meio cento", preco: 48 },
+    { id: "emp", nome: "Empada de palmito", desc: "Meio cento", preco: 55 } ] },
+  { id: "kits", nome: "Kits de festa", itens: [
+    { id: "k20", nome: "Kit 20 pessoas", desc: "200 salgados sortidos e 50 docinhos", preco: 189 },
+    { id: "k40", nome: "Kit 40 pessoas", desc: "400 salgados sortidos e 100 docinhos", preco: 359 } ] },
+  { id: "doces", nome: "Doces", itens: [
+    { id: "bri", nome: "Brigadeiro", desc: "Meio cento", preco: 45 },
+    { id: "bei", nome: "Beijinho", desc: "Meio cento", preco: 45 } ] }
+];
+const itens = MENU.flatMap(c => c.itens), qtd = {}, $ = id => document.getElementById(id);
+const real = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+$("abas").innerHTML = MENU.map(c => `<a href="#${c.id}">${c.nome}</a>`).join("");
+$("menu").innerHTML = MENU.map(c => `<section class="secao" id="${c.id}"><h2>${c.nome}</h2>${c.itens.map(i => `
+  <div class="item"><div><h3>${i.nome}</h3><p>${i.desc}</p></div>
+  <div class="qtd"><button type="button" data-id="${i.id}" data-d="-1" aria-label="Tirar ${i.nome}">−</button>
+  <output id="q-${i.id}">0</output>
+  <button type="button" class="mais" data-id="${i.id}" data-d="1" aria-label="Adicionar ${i.nome}">+</button></div>
+  <p class="preco">${real(i.preco)}</p></div>`).join("")}</section>`).join("");
+const escolhidos = () => itens.filter(i => qtd[i.id]);
+const soma = () => escolhidos().reduce((t, i) => t + i.preco * qtd[i.id], 0);
+function atualizar() {
+  itens.forEach(i => $("q-" + i.id).textContent = qtd[i.id] || 0);
+  const e = escolhidos(), n = e.reduce((t, i) => t + qtd[i.id], 0);
+  $("lista").innerHTML = e.length ? e.map(i => `<li><span>${qtd[i.id]}x ${i.nome}</span><span>${real(i.preco * qtd[i.id])}</span></li>`).join("") : "<li>Toque em + para adicionar um item.</li>";
+  $("total").textContent = $("barra-total").textContent = real(soma());
+  $("barra-qtd").textContent = `Ver pedido (${n})`;
+  $("barra").hidden = !n;
+  if (n) $("erro").hidden = true;
+}
+$("menu").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-id]"); if (!b) return;
+  qtd[b.dataset.id] = Math.max(0, (qtd[b.dataset.id] || 0) + Number(b.dataset.d)); atualizar();
+});
+const form = $("pedido");
+form.addEventListener("change", () => $("campo-end").hidden = form.modo.value !== "Entrega");
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  const entrega = form.modo.value === "Entrega";
+  const falta = !escolhidos().length ? "Adicione pelo menos um item." : !form.nome.value.trim() ? "Informe seu nome." : entrega && !form.endereco.value.trim() ? "Informe o endereço de entrega." : "";
+  $("erro").textContent = falta; $("erro").hidden = !falta; if (falta) return;
+  const linhas = ["*PEDIDO DE DEMONSTRAÇÃO*", "", ...escolhidos().map(i => `${qtd[i.id]}x ${i.nome} (${i.desc}): ${real(i.preco * qtd[i.id])}`), "", `*Total: ${real(soma())}*`, `Nome: ${form.nome.value.trim()}`, `Modo: ${form.modo.value}`];
+  if (entrega) linhas.push(`Endereço: ${form.endereco.value.trim()}`);
+  if (form.obs.value.trim()) linhas.push(`Obs: ${form.obs.value.trim()}`);
+  const texto = linhas.join("\n");
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+});
+const ini = new URLSearchParams(location.search).get("exemplo");
+if (ini) { qtd.cox = 1; qtd.k20 = 1; qtd.bri = 2; }
+atualizar();
+</script>
+</body>
+</html>
